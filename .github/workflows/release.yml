@@ -45,6 +45,7 @@ jobs:
         run: |
           APKTOOL_JAR=$PWD/apktool.jar bin/armbat-android17-patch armbat.apk dist/armbat-android17.apk \
             --keystore "$RUNNER_TEMP/throwaway.jks"
+          rm -f dist/*.idsig
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
