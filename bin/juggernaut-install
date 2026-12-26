@@ -12,7 +12,7 @@ usage() {
 juggernaut-install APK OBB [--skip-hash] [--serial SERIAL]
 juggernaut-install -h
 
-Verify your own Mail.Ru-signed v2.4.3 APK and matching Adreno ATC OBB, then push
+Verify the player's own Mail.Ru-signed v2.4.3 APK and matching Adreno ATC OBB, then push
 them into /sdcard/armbat/ over adb for Armbat on a 64-bit-only Android phone.
 
 Environment:

@@ -5,12 +5,14 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # The release workflow runs this first, so nothing untested is published
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

@@ -14,6 +14,8 @@ On Android 17 (API 37), `android.content.ContextWrapper.getDisplayNoVerify()` be
 
 `armbat-android17-patch` decodes DEX only (`apktool d -r`), strips that unused method from `GuestLauncher$GuestContext.smali`, swaps only `classes*.dex` back into the original APK so native libraries stay intact, runs `zipalign -P 16 4`, and signs with a persistent key.
 
+Each release has `armbat-android17.apk`, Armbat 0.2.2 with this patch, and `armbat-0.2.2-source.tar.gz`, the source of that Armbat. Armbat is under the GPL-3.0. The release APK and a self-patched APK have different signatures, so Android does not install one over the other.
+
 ## Offline check and expected files
 
 When `/sdcard/armbat/android/obb/ru.mail.games.juggernaut/main.24304.ru.mail.games.juggernaut.obb` exists, `LauncherActivity` skips Google Play Licensing and launches `JuggerActivity` directly. `ServerData.LoadDataLoc` loads local configs first and ignores remote server timeouts.

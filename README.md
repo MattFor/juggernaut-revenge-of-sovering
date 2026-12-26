@@ -1,6 +1,6 @@
-# Juggernaut Revenge of Sovering Tools
+# Juggernaut Revenge of Sovering
 
-[![CI](https://github.com/MattFor/juggernaut-revenge-of-sovering-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/juggernaut-revenge-of-sovering-tools/actions/workflows/ci.yml)
+[![CI](https://github.com/MattFor/juggernaut-revenge-of-sovering/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/juggernaut-revenge-of-sovering/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Tools to run Juggernaut: Revenge of Sovering on 64-bit-only Android phones through Armbat, including an Android 17 fix.
@@ -11,33 +11,36 @@ Tools to run Juggernaut: Revenge of Sovering on 64-bit-only Android phones throu
 
 - Fix Armbat on Android 17 (API 37). `armbat-android17-patch` removes `GuestContext.getDisplayNoVerify()`, which overrides a newly final method in `ContextWrapper` and triggers `LinkageError` on launch.
 - Keep native libraries uncompressed and 16 KB page-aligned when repacking Armbat.
-- Verify your own developer-signed v2.4.3 APK and Adreno ATC OBB by SHA-256 and push both into `/sdcard/armbat/` with `juggernaut-install`.
+- Verify the player's own developer-signed v2.4.3 APK and Adreno ATC OBB by SHA-256 and push both into `/sdcard/armbat/` with `juggernaut-install`.
 - Run offline. When the matching OBB is present, the game skips Play Licensing and loads local configs directly.
 - The repository holds no game files.
 
 ## Requirements
 
-- Python 3, Java (`keytool`), `apktool`, Android build-tools (`zipalign`, `apksigner`), and `adb`
-- [dima-xd/armbat](https://github.com/dima-xd/armbat) (GPLv3)
-- Your own copy of `ru.mail.games.juggernaut` v2.4.3 (`24304`) and its matching `main.24304.ru.mail.games.juggernaut.obb`
+- Linux with `adb`
+- To patch Armbat: Python 3, Java (`keytool`), `apktool`, Android build-tools (`zipalign`, `apksigner`) and an APK of [dima-xd/armbat](https://github.com/dima-xd/armbat) (GPLv3)
+- The player's own copy of `ru.mail.games.juggernaut` v2.4.3 (`24304`) and its matching `main.24304.ru.mail.games.juggernaut.obb`
 
 ## Install
 
 ```sh
-git clone https://github.com/MattFor/juggernaut-revenge-of-sovering-tools
-cd juggernaut-revenge-of-sovering-tools
+git clone https://github.com/MattFor/juggernaut-revenge-of-sovering
+cd juggernaut-revenge-of-sovering
 ./install
 ```
 
 `./install` links `armbat-android17-patch` and `juggernaut-install` into `~/.local/bin`. Keep the clone: the links point into it.
 
+Then download [armbat-android17.apk](https://github.com/MattFor/juggernaut-revenge-of-sovering/releases/latest/download/armbat-android17.apk), the patched Armbat. Remove the official Armbat first, because the signatures differ. Its removal can delete the saves of the games inside it, so back them up before.
+
 ## Usage
 
 ```sh
-armbat-android17-patch armbat-latest.apk armbat-android17.apk
 adb install -r --user 0 armbat-android17.apk
 juggernaut-install ru.mail.games.juggernaut-2.4.3.apk main.24304.ru.mail.games.juggernaut.obb
 ```
+
+To patch a newer Armbat, run `armbat-android17-patch armbat-latest.apk armbat-android17.apk` before `adb install`.
 
 Open Armbat on the phone, grant All files access, and tap Juggernaut. [docs/details.md](docs/details.md) explains the engine layout, why Armbat beats a Unity 6 rebuild here, and the Android 17 fix.
 

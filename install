@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Install juggernaut-revenge-of-sovering-tools for the current user.
+# Install juggernaut-revenge-of-sovering for the current user.
 #
 #   ./install            link bin/* into ~/.local/bin
 #   ./install --remove   remove those links
@@ -43,5 +43,5 @@ done
 
 case ":$PATH:" in
     *":$BIN:"*) ;;
-    *) echo "NOTE: $BIN is not on PATH. Add it to your shell profile." ;;
+    *) echo "NOTE: $BIN is not on PATH. Add it to the shell profile." ;;
 esac
